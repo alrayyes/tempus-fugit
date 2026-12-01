@@ -7,13 +7,8 @@ ignores:
   - CHANGELOG.md
   - _site
   - node_modules
-  # Vale's style packages, downloaded by `vale sync`. Vendored text belongs to
-  # nobody. Named individually rather than ignoring styles/, which would take
-  # styles/House and the vocabulary with them.
-  - styles/Google
-  - styles/proselint
   # `openspec init`/`openspec update`'s own generated skill and command
-  # files - vendored, same reasoning as the Vale packages above. Needs the
+  # files - vendored, so they belong to nobody here. Needs the
   # trailing /** - unlike .prettierignore, these globs aren't gitignore-style
   # and a bare directory name doesn't recurse.
   - .claude/commands/opsx/**

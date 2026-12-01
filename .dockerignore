@@ -10,6 +10,3 @@ test-results
 playwright-report
 coverage
 .bats-tmp
-
-styles/Google
-styles/proselint

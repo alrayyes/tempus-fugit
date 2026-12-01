@@ -48,7 +48,7 @@ pre-commit:
           # and it never writes. Warnings print and pass; only Vale.Terms and
           # Vale.Spelling stop a commit. CI checks these two documents only, so
           # the hook does too.
-          - run: vale {staged_files}
+          - run: ./scripts/vale.sh {staged_files}
             glob: "{README,CONTRIBUTING}.md"
     # Reads the staged Dockerfile from the index, not the working tree.
     - run: git show :Dockerfile | docker compose run --rm -T hadolint hadolint -

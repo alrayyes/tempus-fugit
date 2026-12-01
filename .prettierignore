@@ -15,6 +15,6 @@ _site
 CHANGELOG.md
 
 # `openspec init`/`openspec update`'s own generated skill and command files.
-# Vendored text belongs to nobody, same reasoning as styles/Google below.
+# Vendored text belongs to nobody, nobody's prose here.
 .claude/commands/opsx
 .claude/skills/openspec-*

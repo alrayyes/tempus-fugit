@@ -16,18 +16,14 @@ Caddy image that CI builds and a private deploy repo picks up.
 ## Running it
 
 You need [bun](https://bun.sh) (see `packageManager` in `package.json`) and
-[Vale](https://vale.sh) on your `PATH`. Vale is not a bun package, so it does not come
-down with the rest and the git hooks call it directly.
+Docker. The git hooks run [Vale](https://vale.sh) from a
+[container image](https://github.com/alrayyes/vale) that carries its style
+packages, pinned in `.github/vale/Dockerfile`.
 
 ```shell
 bun install
-vale sync
 bun run start
 ```
-
-`vale sync` fetches the Google and proselint style packages into `styles/`. They are not
-committed, so run it once after cloning. Skip it and the hooks fail with
-`style 'Google' does not exist on StylesPath`.
 
 That starts Astro's dev server. To build the site the way CI does:
 

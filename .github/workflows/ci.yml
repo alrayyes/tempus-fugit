@@ -138,8 +138,6 @@ jobs:
           find . -name '*.md' \
             -not -path './node_modules/*' \
             -not -path './_site/*' \
-            -not -path './styles/Google/*' \
-            -not -path './styles/proselint/*' \
             -not -path './.claude/commands/opsx/*' \
             -not -path './.claude/skills/openspec-*/*' \
             -not -path './openspec/changes/*' \
@@ -155,16 +153,9 @@ jobs:
   prose:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    container:
-      image: jdkato/vale:v3.17.1@sha256:7dba3c9104ba366f172d119022c4ec53a005f7d14dc1b80e285421a3f0b71657
-      options: --entrypoint ""
     steps:
-      - run: apk add --no-cache --upgrade ca-certificates
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # Fetches Google and proselint into styles/, which is why they are gitignored and
-      # why this runs first. styles/House and the vocabulary beside it are committed.
-      - run: vale sync
-      - run: vale README.md CONTRIBUTING.md
+      - run: ./scripts/vale.sh README.md CONTRIBUTING.md
 
   # Mirrors lefthook's commit-msg hook, which is trivially skipped with --no-verify.
   commits:

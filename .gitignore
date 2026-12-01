@@ -20,11 +20,6 @@ e2e-results
 coverage
 .bats-tmp
 
-# vale downloads its style packages with `vale sync`; styles/House and the
-# vocabulary beside it are ours and stay committed.
-styles/Google
-styles/proselint
-
 # Claude Code's own session lock, not a project or an editor artifact -
 # recreated per session, never one to commit.
 .claude/scheduled_tasks.lock
