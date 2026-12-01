@@ -20,7 +20,7 @@
 		"lint:fix": "biome check --write --no-errors-on-unmatched",
 		"lint:md": "markdownlint-cli2",
 		"lint:md:fix": "markdownlint-cli2 --no-globs --fix",
-		"lint:prose": "vale README.md CONTRIBUTING.md",
+		"lint:prose": "./scripts/vale.sh README.md CONTRIBUTING.md",
 		"lint:tailwind": "oxlint",
 		"prepare": "test -n \"$CI\" || lefthook install",
 		"preview": "astro preview",
