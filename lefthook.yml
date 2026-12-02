@@ -12,10 +12,19 @@ pre-push:
     - run: bun run lint:tailwind
     - run: bun run format:check
     - run: bun run lint:md
-    # Vale only. LTeX is the other prose tier and it stays in CI: a 320 MB
-    # download that ships its own JDK is more than a push should wait on.
     - run: bun run lint:prose
-    - run: docker compose run --rm -T hadolint hadolint Dockerfile
+    # Grammar and spelling, from the same ltex-cli-plus image CI runs. Only a push that
+    # touches Markdown or the check itself starts it.
+    - name: grammar
+      glob:
+        - "*.md"
+        - ".ltex.json"
+        - "scripts/lint-grammar.sh"
+        - ".github/ltex/Dockerfile"
+      run: ./scripts/lint-grammar.sh
+    - run: ./scripts/hook-tool.sh hadolint hadolint Dockerfile
+    - name: hook-tool
+      run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh scripts/lint-grammar.sh
     # Sequential: the smoke test builds the image from _site, so the site has to
     # exist first. This replaces the bare `docker build .` — the test builds the
     # same image and then checks it actually serves.
@@ -51,5 +60,5 @@ pre-commit:
           - run: ./scripts/vale.sh {staged_files}
             glob: "{README,CONTRIBUTING}.md"
     # Reads the staged Dockerfile from the index, not the working tree.
-    - run: git show :Dockerfile | docker compose run --rm -T hadolint hadolint -
+    - run: git show :Dockerfile | ./scripts/hook-tool.sh hadolint hadolint -
       glob: "Dockerfile"

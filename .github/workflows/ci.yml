@@ -82,14 +82,14 @@ jobs:
   dockerfile:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    container:
-      image: hadolint/hadolint:v2.14.0-alpine@sha256:7aba693c1442eb31c0b015c129697cb3b6cb7da589d85c7562f9deb435a6657c
-      options: --entrypoint ""
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Rules and the failure threshold come from .hadolint.yaml - the same config the
-      # pre-commit hook uses.
-      - run: hadolint Dockerfile
+      # pre-commit hook uses. The image is the one .github/hadolint pins, run by the same
+      # wrapper as the hooks.
+      - run: ./scripts/hook-tool.sh hadolint hadolint Dockerfile
+      - name: The wrapper the hooks run their images through
+        run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh scripts/lint-grammar.sh
 
   # Layout for the file types Biome does not do: Markdown and YAML, and nothing else.
   # Check mode, never --write - a job that rewrites files leaves the pushed commit and the
@@ -116,36 +116,15 @@ jobs:
 
   # Prose mechanics - grammar, spelling, punctuation, the phonetic article - over
   # LanguageTool's rule database. Fails the pipeline, unlike the style tier, because
-  # mechanics have a right answer. CI only, deliberately: a ~320 MB tarball shipping its
-  # own JDK is more than a commit should wait on - the editor runs the same engine over
-  # LSP. ghcr.io/alrayyes/ltex-cli-plus builds that tarball into an image once instead of
-  # every consuming repo fetching and unpacking it fresh on every run, and bakes in git
-  # and nodejs too (its own #5) so actions/checkout needs no separate install step.
+  # mechanics have a right answer. scripts/lint-grammar.sh runs the ltex-cli-plus image
+  # that .github/ltex/Dockerfile pins, the same one the pre-push hook runs. It exits 3
+  # when it finds something, not 1, so the script lets any non-zero fail.
   grammar:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    container:
-      image: ghcr.io/alrayyes/ltex-cli-plus:18.7.0@sha256:22452e86a130e528d526b60792926002983fcbf732bff09bd4e843d22816e4ea
-      # ltex-cli-plus is the image's own entrypoint, which leaves no shell for a step to
-      # run in - clearing it gets one back.
-      options: --entrypoint ""
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      # ltex-cli-plus exits 3 when it finds something, not 1, so a job testing for a
-      # specific code passes a failing document. Letting any non-zero fail is the test
-      # that works.
-      - run: |
-          find . -name '*.md' \
-            -not -path './node_modules/*' \
-            -not -path './_site/*' \
-            -not -path './.claude/commands/opsx/*' \
-            -not -path './.claude/skills/openspec-*/*' \
-            -not -path './openspec/changes/*' \
-            -not -name 'CHANGELOG.md' \
-            -print0 |
-            xargs -0 --no-run-if-empty \
-              /usr/local/bin/ltex-cli-plus \
-              --client-configuration=.ltex.json
+      - run: ./scripts/lint-grammar.sh
 
   # Prose style: house voice, weasel words, corporate speak, and the cliches proselint
   # knows. Errors fail and warnings do not: MinAlertLevel in .vale.ini prints the advice,
