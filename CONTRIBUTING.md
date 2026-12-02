@@ -39,7 +39,9 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/), enf
   It auto-fixes what it can (`lint:fix`, Prettier, markdownlint), stages the result again, and
   lints a staged `Dockerfile` from the index. It never builds the site or the image.
 - **`pre-push`** — the full read-only set, over the whole tree: `lint`, `format:check`, `lint:md`,
-  `lint:prose`, `hadolint`, and the smoke tests against a fresh build.
+  `lint:prose`, the grammar check, `hadolint`, and the smoke tests against a fresh build.
+  `scripts/hook-tool.sh` runs `hadolint` and `shellcheck` from the images `.github/hadolint`
+  and `.github/shellcheck` pin, so a machine needs Docker and nothing else.
 
 `bun install` wires these up automatically (`prepare` calls `lefthook install` outside
 CI).
@@ -190,18 +192,17 @@ extends `markdownlint/style/prettier`, which turns off the 23 rules that would a
 it. `line-length` is deliberately switched back on over the top — that style drops it
 because Prettier reflows prose, which on `preserve` it never does.
 
-**The grammar check does not run in the hooks.** It's the `grammar` job in
-`ci.yml`, CI only, and that is deliberate: `ltex-cli-plus` is a 320 MB release
-that ships its own JDK, which is more than a commit or a push should wait on.
-Point your editor at `ltex-ls-plus` and you
-get the same engine over LSP, underlining as you type. Reaching CI is meant to be the
-fallback, not the first you hear of it.
+**The grammar check runs at push and in CI.** `scripts/lint-grammar.sh` runs the
+`ltex-cli-plus` image that `.github/ltex/Dockerfile` pins, which ships its own JDK, so the
+first run pulls it and later runs start in seconds. The `grammar` job in `ci.yml` runs the
+same script. Point your editor at `ltex-ls-plus` and you get the same engine over LSP,
+underlining as you type.
 
 It is a hard gate, because a grammar or spelling mistake has a right answer. Two things
 about that job will catch you out if you touch it. It exits **3** when it finds
 something, not 1, so anything testing for a specific code passes a failing document. And
-it runs on Debian rather than the alpine everything else uses, because the bundled JDK is
-glibc-linked and will not start on musl.
+the image is Debian rather than the alpine everything else uses, because the bundled JDK
+is glibc-linked and will not start on musl.
 
 `.ltex.json` holds the argued-with rules. `PASSIVE_VOICE` is off because passive voice is
 style rather than mechanics. `OXFORD_SPELLING_Z_NOT_S` is off because this prose is

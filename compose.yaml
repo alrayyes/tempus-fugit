@@ -1,10 +1,4 @@
 services:
-  hadolint:
-    image: hadolint/hadolint:v2.14.0-alpine@sha256:7aba693c1442eb31c0b015c129697cb3b6cb7da589d85c7562f9deb435a6657c
-    working_dir: /app
-    volumes:
-      - ./:/app
-
   kcov:
     image: kcov/kcov@sha256:481289ae32e55e5b733019515acd10948a4f76dfed381765577db909664fc603
     working_dir: /app
