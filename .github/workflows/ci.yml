@@ -91,10 +91,10 @@ jobs:
       - name: The wrapper the hooks run their images through
         run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh scripts/lint-grammar.sh
 
-  # Layout for the file types Biome does not do: Markdown and YAML, and nothing else.
+  # Layout for Markdown and YAML, checked on their own so a layout fix is not buried in the lint job.
   # Check mode, never --write - a job that rewrites files leaves the pushed commit and the
   # reviewed diff disagreeing about what was formatted.
-  biome:
+  format:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     container:
@@ -312,7 +312,7 @@ jobs:
       - astro
       - tailwind
       - dockerfile
-      - biome
+      - format
       - markdown
       - grammar
       - prose
@@ -367,7 +367,7 @@ jobs:
       - astro
       - tailwind
       - dockerfile
-      - biome
+      - format
       - markdown
       - grammar
       - prose
