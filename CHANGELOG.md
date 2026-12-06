@@ -27,6 +27,13 @@
 
 # Changelog
 
+## [1.6.6](https://github.com/alrayyes/tempus-fugit/compare/v1.6.5...v1.6.6) (2026-12-06)
+
+
+### Bug Fixes
+
+* **ci:** name the Pages artifact per attempt so a re-run can deploy ([#233](https://github.com/alrayyes/tempus-fugit/issues/233)) ([436ea87](https://github.com/alrayyes/tempus-fugit/commit/436ea87432993f60cbbe84bbd94eafa71fe9c116))
+
 ## [1.6.5](https://github.com/alrayyes/tempus-fugit/compare/v1.6.4...v1.6.5) (2026-10-25)
 
 
