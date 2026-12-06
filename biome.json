@@ -13,7 +13,14 @@
 			"!.astro/**/*",
 			"!.lighthouseci/**/*",
 			"!.claude/settings.local.json",
-			"!**/*.md"
+			"!node_modules",
+			"!_site",
+			"!.astro",
+			"!.lighthouseci",
+			"!CHANGELOG.md",
+			"!.claude/commands/opsx",
+			"!.claude/skills/openspec-*",
+			"!.claude"
 		]
 	},
 	"formatter": {
@@ -56,5 +63,21 @@
 				}
 			}
 		}
-	]
+	],
+	"markdown": {
+		"parser": {
+			"frontmatter": true
+		},
+		"formatter": {
+			"enabled": true
+		},
+		"linter": {
+			"enabled": false
+		}
+	},
+	"yaml": {
+		"formatter": {
+			"enabled": true
+		}
+	}
 }

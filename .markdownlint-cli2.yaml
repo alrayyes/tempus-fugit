@@ -9,7 +9,7 @@ ignores:
   - node_modules
   # `openspec init`/`openspec update`'s own generated skill and command
   # files - vendored, so they belong to nobody here. Needs the
-  # trailing /** - unlike .prettierignore, these globs aren't gitignore-style
+  # trailing /** - unlike .biomeignore, these globs aren't gitignore-style
   # and a bare directory name doesn't recurse.
   - .claude/commands/opsx/**
   - .claude/skills/openspec-*/**
@@ -21,14 +21,14 @@ ignores:
   - openspec/changes/**
 
 config:
-  # Prettier decides layout here, so the rules that would fight it come off.
+  # Biome decides layout here, so the rules that would fight it come off.
   # markdownlint ships and maintains that list beside the rules themselves -
   # heading style, blanks around headings and lists, fence style, hard tabs,
   # list indent and marker spacing, 23 of them. Don't hand-roll it.
   extends: "markdownlint/style/prettier"
   default: true
-  # That style drops MD013 on the assumption Prettier reflows prose, which it
-  # only does on proseWrap "always" or "never". We're on "preserve", so Prettier
+  # That style drops MD013 on the assumption Biome reflows prose, which it
+  # only does on proseWrap "always" or "never". We're on "preserve", so Biome
   # never moves a line break and the check is still ours.
   #
   # It has to come back under the alias. `extends` merges on the literal key, so

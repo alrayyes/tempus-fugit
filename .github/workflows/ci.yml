@@ -94,7 +94,7 @@ jobs:
   # Layout for the file types Biome does not do: Markdown and YAML, and nothing else.
   # Check mode, never --write - a job that rewrites files leaves the pushed commit and the
   # reviewed diff disagreeing about what was formatted.
-  prettier:
+  biome:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     container:
@@ -312,7 +312,7 @@ jobs:
       - astro
       - tailwind
       - dockerfile
-      - prettier
+      - biome
       - markdown
       - grammar
       - prose
@@ -367,7 +367,7 @@ jobs:
       - astro
       - tailwind
       - dockerfile
-      - prettier
+      - biome
       - markdown
       - grammar
       - prose

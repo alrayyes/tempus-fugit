@@ -14,8 +14,8 @@
 	"author": "alrayyes",
 	"scripts": {
 		"build": "astro build",
-		"format": "prettier --write '**/*.{md,yml,yaml}'",
-		"format:check": "prettier --check '**/*.{md,yml,yaml}'",
+		"format": "biome format --write",
+		"format:check": "biome format .",
 		"lint": "biome check && astro check",
 		"lint:fix": "biome check --write --no-errors-on-unmatched",
 		"lint:md": "markdownlint-cli2",
@@ -59,7 +59,6 @@
 		"markdownlint-cli2": "0.24.2",
 		"oxlint": "1.96.0",
 		"playwright-core": "1.65.2",
-		"prettier": "3.10.1",
 		"tailwindcss": "4.3.5",
 		"typescript": "5.9.3"
 	},

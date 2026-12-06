@@ -91,15 +91,15 @@ it's the only thing that ever opens a PR shaped that way.
 ## Risks / Trade-offs
 
 - [The very first release-please run might not find `v1.2.0` correctly if
-  the tag-matching logic differs subtly from what the docs describe] →
+the tag-matching logic differs subtly from what the docs describe] →
   Mitigated by testing this for real: the migration PR gets merged, the
   resulting release-please PR is inspected before its auto-merge lands
   anything, and `RELEASE_TOKEN` is deleted only after a full cycle (PR
   opens, merges, tag/Release/GHCR image land) is confirmed live, per
   Ryan's own instruction - not assumed from config alone.
 - [A screenshot-update PR pays the full CI suite - lighthouse, e2e, smoke -
-  just to update one JPEG] → Accepted. Matches how every other change
+just to update one JPEG] → Accepted. Matches how every other change
   lands here; a special-cased bypass for one file type is more surface to
   maintain than an occasional extra full CI run costs.
 - [`release-please-action`'s own default changelog grouping reads slightly
-  differently from semantic-release's] → Accepted, a Non-Goal above.
+differently from semantic-release's] → Accepted, a Non-Goal above.
