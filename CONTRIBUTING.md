@@ -36,7 +36,7 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/), enf
 - **`commit-msg`** — lints the commit message.
 - **`pre-commit`** — judges only what the commit contains: every job is handed the
   staged files, so a half-finished file elsewhere can't fail or be rewritten by a commit.
-  It auto-fixes what it can (`lint:fix`, Prettier, markdownlint), stages the result again, and
+  It auto-fixes what it can (`lint:fix`, Biome, markdownlint), stages the result again, and
   lints a staged `Dockerfile` from the index. It never builds the site or the image.
 - **`pre-push`** — the full read-only set, over the whole tree: `lint`, `format:check`, `lint:md`,
   `lint:prose`, the grammar check, `hadolint`, and the smoke tests against a fresh build.
@@ -175,22 +175,22 @@ runs alongside it in `bun run lint`. If you are wondering why a lint error looks
 wrong, that is why.
 
 **There are two formatters, and they do not overlap.** Biome owns everything it can
-parse. Prettier gets Markdown and YAML, which Biome cannot format, and nothing else —
+parse. Biome gets Markdown and YAML, which Biome cannot format, and nothing else —
 `bun run format` writes, `bun run format:check` reads. Do not hand it a file type Biome
 already has; two tools with an opinion about the same character is a hook that fails
 twice and fixes nothing.
 
-Prettier runs on `proseWrap: "preserve"`, so it never reflows a paragraph or moves a line
+Biome runs on `proseWrap: "preserve"`, so it never reflows a paragraph or moves a line
 break you put in deliberately. Tables are the reason it is here: it pads every cell to the
 widest in the column and lines the pipes up, and nothing else in the stack does that. Do
 not hand-align a table afterwards, because it will just redo them.
 
-It runs _before_ markdownlint, in both the hook and CI. Prettier decides the layout and
-markdownlint judges what Prettier produced; the other order has markdownlint fixing
-something Prettier is about to overwrite. That is also why `.markdownlint-cli2.yaml`
+It runs _before_ markdownlint, in both the hook and CI. Biome decides the layout and
+markdownlint judges what Biome produced; the other order has markdownlint fixing
+something Biome is about to overwrite. That is also why `.markdownlint-cli2.yaml`
 extends `markdownlint/style/prettier`, which turns off the 23 rules that would argue with
 it. `line-length` is deliberately switched back on over the top — that style drops it
-because Prettier reflows prose, which on `preserve` it never does.
+because Biome reflows prose, which on `preserve` it never does.
 
 **The grammar check runs at push and in CI.** `scripts/lint-grammar.sh` runs the
 `ltex-cli-plus` image that `.github/ltex/Dockerfile` pins, which ships its own JDK, so the
@@ -215,8 +215,8 @@ dictionary, not into a disabled rule.
 **Vale mostly warns, and that is the point.** `bun run lint:prose` prints style advice —
 weasel words, Oxford commas, the clichés proselint knows — and passes anyway. Only the
 two rules with a right answer stop you: `Vale.Spelling`, and `Vale.Terms`, which holds the
-prose to the casing in the vocabulary so `gitlab` and `prettier` get flagged where
-`GitLab` and `Prettier` are the accepted forms. Style advice that blocks a merge teaches
+prose to the casing in the vocabulary so `gitlab` and `biome` get flagged where
+`GitLab` and `Biome` are the accepted forms. Style advice that blocks a merge teaches
 people `--no-verify`, which costs more than it catches.
 
 Jargon and product names go in `styles/config/vocabularies/House/accept.txt`, one regex
