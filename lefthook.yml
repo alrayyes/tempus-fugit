@@ -41,19 +41,19 @@ pre-commit:
     - run: bun run lint:fix {staged_files}
       glob: "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,css,astro}"
       stage_fixed: true
-    # Sequential, and in this order. Prettier decides the layout and markdownlint
-    # then judges what Prettier produced; the other way round has markdownlint
-    # fixing something Prettier is about to overwrite.
+    # Sequential, and in this order. Biome decides the layout and markdownlint
+    # then judges what Biome produced; the other way round has markdownlint
+    # fixing something Biome is about to overwrite.
     - name: prose
       group:
         jobs:
-          - run: bunx prettier --write {staged_files}
+          - run: bunx biome format --write {staged_files}
             glob: "*.{md,yml,yaml}"
             stage_fixed: true
           - run: bun run lint:md:fix {staged_files}
             glob: "*.md"
             stage_fixed: true
-          # Last in the group: Vale reads what Prettier and markdownlint left,
+          # Last in the group: Vale reads what Biome and markdownlint left,
           # and it never writes. Warnings print and pass; only Vale.Terms and
           # Vale.Spelling stop a commit. CI checks these two documents only, so
           # the hook does too.
