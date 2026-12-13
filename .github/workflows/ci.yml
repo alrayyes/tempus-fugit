@@ -404,7 +404,7 @@ jobs:
       # verified 2026-09-11 (dotfiles#483) that none of them has ever had a
       # release-please PR opened at all yet, so the wall's never actually
       # been tested there. Full investigation: dotfiles#483.
-      - uses: googleapis/release-please-action@45996ed1f6d02564a971a2fa1b5860e934307cf7 # v5.0.0
+      - uses: googleapis/release-please-action@668c1de704f17c706ec89857d41bc761a4835d9a # v5.0.2
         id: release
         with:
           token: ${{ secrets.RELEASE_TOKEN }}
