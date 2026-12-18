@@ -147,6 +147,7 @@ jobs:
       - run: apk add --no-cache ca-certificates git
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          # Full history: commitlint walks the commits from the PR base.
           fetch-depth: 0
       # commitlint shells out to git directly (unlike gitleaks, which is unaffected), and
       # hits the same ownership check the release job does - see the note there.
