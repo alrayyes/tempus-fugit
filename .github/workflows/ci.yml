@@ -265,8 +265,8 @@ jobs:
           include-hidden-files: true
           retention-days: 7
 
-  # Playwright journey tests with an axe-core scan folded into each one - see
-  # rules/a11y.md for why that's one test rather than a separate a11y suite. Playwright's
+  # Playwright journey tests with an axe-core scan folded into each one, so a page
+  # is checked in the states a visitor reaches, not by a separate suite. Playwright's
   # bundled Chromium is glibc-linked and won't launch on the alpine image the rest of this
   # pipeline uses, so this runs in ghcr.io/alrayyes/ci-playwright (Ubuntu, with the
   # browsers, Bun, git and curl baked in) instead of downloading them on every run. The
