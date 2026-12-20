@@ -12,7 +12,7 @@ setup() {
 	mkdir -p "$IN/coverage/bats.abc" "$IN/junit-unit" "$IN/junit-smoke" "$IN/junit-e2e" \
 		"$IN/playwright-report" "$IN/lighthouse"
 	echo '<coverage line-rate="1"/>' >"$IN/coverage/cobertura.xml"
-	echo '<html>kcov</html>' >"$IN/coverage/index.html"
+	printf '<html>\n<head>\n</head>\n<body>\nkcov\n</body>\n</html>\n' >"$IN/coverage/index.html"
 	echo '{}' >"$IN/coverage/bats.abc/coverage.json"
 	echo '<testsuites><testsuite><testcase name="ok"/></testsuite></testsuites>' >"$IN/junit-unit/junit.xml"
 	echo '<testsuites><testsuite><testcase name="ok"/></testsuite></testsuites>' >"$IN/junit-smoke/smoke.xml"
@@ -71,4 +71,18 @@ JSON
 	rm "$IN/coverage/cobertura.xml"
 	run "$SCRIPT" "$IN" "$OUT"
 	[ "$status" -ne 0 ]
+}
+
+@test "the coverage page fits a phone and links back to the reports" {
+	run "$SCRIPT" "$IN" "$OUT"
+	[ "$status" -eq 0 ]
+	grep -q '<meta name="viewport"' "$OUT/coverage/index.html"
+	grep -q 'href="../index.html"' "$OUT/coverage/index.html"
+}
+
+@test "the lighthouse folder has an index linking every audited page" {
+	run "$SCRIPT" "$IN" "$OUT"
+	[ "$status" -eq 0 ]
+	grep -q 'href="index/report.html"' "$OUT/lighthouse/index.html"
+	grep -q 'href="404/report.html"' "$OUT/lighthouse/index.html"
 }

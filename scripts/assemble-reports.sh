@@ -33,6 +33,15 @@ need "$in/coverage/cobertura.xml"
 cp -R "$in/coverage/." "$out/coverage/"
 cp "$in/coverage/cobertura.xml" "$out/coverage/coverage.xml"
 grep -q '<coverage ' "$out/coverage/coverage.xml"
+# kcov's page has no viewport tag and no way out, so add both.
+need "$out/coverage/index.html"
+sed -i \
+	-e '0,/<head>/s//<head>\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>table { max-width: 100%; } @media (max-width: 480px) { td, th, th * { font-size: 10px !important; } }<\/style>/' \
+	-e '0,/<body>/s//<body>\n<p><a href="..\/index.html">All reports<\/a><\/p>/' \
+	"$out/coverage/index.html"
+# sed says nothing when kcov's markup moves, so check both landed.
+grep -q '<meta name="viewport"' "$out/coverage/index.html"
+grep -q 'href="../index.html"' "$out/coverage/index.html"
 
 need "$in/junit-unit/junit.xml"
 cp "$in/junit-unit/junit.xml" "$out/tests/unit.xml"
@@ -61,6 +70,28 @@ done < <(jq -r '.[] | select(.isRepresentativeRun) | [.url, .htmlPath, .jsonPath
 	echo "no representative Lighthouse runs in the manifest" >&2
 	exit 1
 }
+
+{
+	cat <<HTML
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tempus-fugit Lighthouse reports</title>
+</head>
+<body>
+<h1>Lighthouse reports</h1>
+<p><a href="../index.html">All reports</a></p>
+<ul>
+HTML
+	for p in "${pages[@]}"; do
+		echo "<li><a href=\"${p}/report.html\">${p}</a> (<a href=\"${p}/report.json\">JSON</a>)</li>"
+	done
+	echo "</ul>"
+	echo "</body>"
+	echo "</html>"
+} >"$out/lighthouse/index.html"
 
 {
 	cat <<HTML
