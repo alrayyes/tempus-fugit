@@ -182,7 +182,8 @@ REPO_ROOT="${BATS_TEST_DIRNAME}/.."
 # repo its branch lives in don't move.
 @test "dependabot auto-merge gates on the pull request's author and repo" {
 	workflow="$REPO_ROOT/.github/workflows/dependabot-auto-merge.yml"
-	run grep -F "github.event.pull_request.user.login == 'dependabot[bot]'" "$workflow"
+	# The && matters: with || either half alone would arm it.
+	run grep -F "github.event.pull_request.user.login == 'dependabot[bot]' &&" "$workflow"
 	[ "$status" -eq 0 ]
 	run grep -F "github.event.pull_request.head.repo.full_name == github.repository" "$workflow"
 	[ "$status" -eq 0 ]
