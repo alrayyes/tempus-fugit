@@ -22,7 +22,7 @@ pre-push:
         - "*.md"
         - ".ltex.json"
         - "scripts/lint-grammar.sh"
-        - ".github/ltex/Dockerfile"
+        - "docker/ltex/Dockerfile"
       run: ./scripts/lint-grammar.sh
     - run: ./scripts/hook-tool.sh hadolint hadolint Dockerfile
     - name: hook-tool

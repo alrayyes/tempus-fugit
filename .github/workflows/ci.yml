@@ -85,7 +85,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # Rules and the failure threshold come from .hadolint.yaml - the same config the
-      # pre-commit hook uses. The image is the one .github/hadolint pins, run by the same
+      # pre-commit hook uses. The image is the one docker/hadolint pins, run by the same
       # wrapper as the hooks.
       - run: ./scripts/hook-tool.sh hadolint hadolint Dockerfile
       - name: The wrapper the hooks run their images through
@@ -117,7 +117,7 @@ jobs:
   # Prose mechanics - grammar, spelling, punctuation, the phonetic article - over
   # LanguageTool's rule database. Fails the pipeline, unlike the style tier, because
   # mechanics have a right answer. scripts/lint-grammar.sh runs the ltex-cli-plus image
-  # that .github/ltex/Dockerfile pins, the same one the pre-push hook runs. It exits 3
+  # that docker/ltex/Dockerfile pins, the same one the pre-push hook runs. It exits 3
   # when it finds something, not 1, so the script lets any non-zero fail.
   grammar:
     runs-on: ubuntu-latest

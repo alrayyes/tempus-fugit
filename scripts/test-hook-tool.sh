@@ -81,6 +81,12 @@ PATH="$tmp/bin:$PATH" "$script" goreleaser check >"$tmp/log" 2>&1 || fail "gorel
 grep -Eq -- "goreleaser/goreleaser:v0.0.0@sha256:0+6 check\$" "$tmp/args" || fail "goreleaser is not run from its pin: $(cat "$tmp/args")"
 grep -Fq -- ' -i ' "$tmp/args" || fail "stdin is not passed to the container: $(cat "$tmp/args")"
 
+# A stub under docker/ is a pin too: Dependabot cannot update one under .github/.
+mkdir -p docker/shellcheck
+rm .github/Dockerfile
+echo "FROM $image" >docker/shellcheck/Dockerfile
+PATH="$tmp/bin:$PATH" "$script" shellcheck a.sh >"$tmp/log" 2>&1 || fail "a pin under docker/ is not read: $(cat "$tmp/log")"
+
 ! PATH="$tmp/bin:$PATH" "$script" gitleaks >"$tmp/log" 2>&1 || fail "passed with no image pinned"
 grep -Fq 'no gitleaks image pinned' "$tmp/log" || fail "the missing pin is not named: $(cat "$tmp/log")"
 
