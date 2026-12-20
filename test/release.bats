@@ -176,3 +176,16 @@ REPO_ROOT="${BATS_TEST_DIRNAME}/.."
 	[[ "$job" == *"needs.release.outputs.release_created == 'true'"* ]]
 	[[ "$job" == *"docker buildx imagetools create"* ]]
 }
+
+# github.actor is whoever triggered the run, so someone pushing to a Dependabot
+# branch or re-running the job changes it. The pull request's author and the
+# repo its branch lives in don't move.
+@test "dependabot auto-merge gates on the pull request's author and repo" {
+	workflow="$REPO_ROOT/.github/workflows/dependabot-auto-merge.yml"
+	run grep -F "github.event.pull_request.user.login == 'dependabot[bot]'" "$workflow"
+	[ "$status" -eq 0 ]
+	run grep -F "github.event.pull_request.head.repo.full_name == github.repository" "$workflow"
+	[ "$status" -eq 0 ]
+	run grep -F "github.actor" "$workflow"
+	[ "$status" -ne 0 ]
+}
