@@ -10,6 +10,9 @@ commit-msg:
 pre-push:
   parallel: true
   jobs:
+    # Every commit no remote has yet: what this push is about to publish.
+    - name: gitleaks
+      run: ./scripts/hook-tool.sh gitleaks git --redact --no-banner --log-opts="HEAD --not --remotes"
     - run: bun run lint
     - run: bun run lint:tailwind
     - run: bun run format:check
@@ -40,6 +43,8 @@ pre-push:
 pre-commit:
   parallel: true
   jobs:
+    - name: gitleaks
+      run: ./scripts/hook-tool.sh gitleaks git --staged --redact --no-banner
     # Sequential, because both rewrite package.json.
     - name: code
       group:

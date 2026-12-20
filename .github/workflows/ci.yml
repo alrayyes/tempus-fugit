@@ -28,17 +28,14 @@ jobs:
   secrets:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    container:
-      image: ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:c00b6bd0aeb3071cbcb79009cb16a60dd9e0a7c60e2be9ab65d25e6bc8abbb7f
-      options: --entrypoint ""
     steps:
-      - run: apk add --no-cache git ca-certificates
       # fetch-depth: 0, and it fails quietly without it - checkout downloads a tarball,
       # there is no history to walk, and the job passes having scanned nothing.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
-      - run: gitleaks git --redact --no-banner
+      # The image docker/gitleaks pins, the same one the hooks run.
+      - run: ./scripts/hook-tool.sh gitleaks git --redact --no-banner
 
   # Biome comes from the lockfile, not a container, so this is the same binary the
   # pre-commit hook runs.

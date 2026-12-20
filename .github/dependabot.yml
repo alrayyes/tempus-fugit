@@ -74,6 +74,7 @@ updates:
       - "/docker/hadolint"
       - "/docker/shellcheck"
       - "/docker/ltex"
+      - "/docker/gitleaks"
     schedule:
       interval: "weekly"
       day: "monday"
