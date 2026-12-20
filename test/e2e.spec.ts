@@ -1,7 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-// WCAG 2.1 AA, axe's own default when no tags are given - see rules/a11y.md.
+// The WCAG 2.1 AA tags, listed so the scan doesn't depend on axe's defaults.
 const WCAG_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"];
 
 test("the landing page runs its timer and meets WCAG 2.1 AA", async ({
