@@ -90,6 +90,13 @@ PATH="$tmp/bin:$PATH" "$script" shellcheck a.sh >"$tmp/log" 2>&1 || fail "a pin 
 ! PATH="$tmp/bin:$PATH" "$script" gitleaks >"$tmp/log" 2>&1 || fail "passed with no image pinned"
 grep -Fq 'no gitleaks image pinned' "$tmp/log" || fail "the missing pin is not named: $(cat "$tmp/log")"
 
+# The pre-push scan hands git every pushed tip. A stray space would reach git as
+# an empty argument, and gitleaks exits 0 when git fails.
+echo "FROM ghcr.io/gitleaks/gitleaks:v0.0.0@sha256:$(printf '%064d' 7)" >docker/Dockerfile
+printf 'refs/heads/a aaa refs/heads/a 000\nrefs/heads/b bbb refs/heads/b 000\n' |
+  PATH="$tmp/bin:$PATH" "$(dirname "$script")/gitleaks-push.sh" >"$tmp/log" 2>&1 || fail "the push scan did not run: $(cat "$tmp/log")"
+grep -Fq -- '--log-opts=aaa bbb --not --remotes' "$tmp/args" || fail "the pushed tips are not the range: $(cat "$tmp/args")"
+
 for t in sh dirname git; do ln -s "$(command -v "$t")" "$tmp/nodocker/$t"; done
 ! PATH="$tmp/nodocker" "$script" shellcheck >"$tmp/log" 2>&1 || fail "passed without docker"
 grep -Fq 'docker is not on PATH' "$tmp/log" || fail "missing docker is not named: $(cat "$tmp/log")"
