@@ -48,7 +48,7 @@
 		"@biomejs/biome": "2.6.11",
 		"@commitlint/cli": "21.3.0",
 		"@commitlint/config-conventional": "21.3.0",
-		"@fission-ai/openspec": "2.3.0",
+		"@fission-ai/openspec": "2.4.1",
 		"@lhci/cli": "0.17.0",
 		"@playwright/test": "1.66.0",
 		"@shadcn/lint": "0.2.5",
