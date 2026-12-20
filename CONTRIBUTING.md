@@ -36,13 +36,14 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/), enf
 - **`commit-msg`** — lints the commit message.
 - **`pre-commit`** — judges only what the commit contains: every job is handed the
   staged files, so a half-finished file elsewhere can't fail or be rewritten by a commit.
-  It auto-fixes what it can (`lint:fix`, Biome, markdownlint, `sort-package-json`), stages the result
-  again, and
-  lints a staged `Dockerfile` from the index. It never builds the site or the image.
+  It auto-fixes what it can (`lint:fix`, Biome, markdownlint, `sort-package-json`), stages the
+  result again, and lints a staged `Dockerfile` from the index. `gitleaks` scans what is staged.
+  It never builds the site or the image.
 - **`pre-push`** — the full read-only set, over the whole tree: `lint`, `format:check`, `lint:md`,
   `lint:prose`, the grammar check, `hadolint`, and the smoke tests against a fresh build.
-  `scripts/hook-tool.sh` runs `hadolint` and `shellcheck` from the images `docker/hadolint`
-  and `docker/shellcheck` pin, so a machine needs Docker and nothing else.
+  `gitleaks` scans the commits no remote has yet. `scripts/hook-tool.sh` runs `gitleaks`,
+  `hadolint` and `shellcheck` from the images under `docker/`, so a machine needs Docker
+  and nothing else. CI runs the same `gitleaks` pin.
 
 `bun install` wires these up automatically (`prepare` calls `lefthook install` outside
 CI).
