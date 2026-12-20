@@ -1,4 +1,6 @@
 skip_lfs: true
+# Silent on a clean run, full detail on a failure.
+output: [failure]
 
 commit-msg:
   commands:
@@ -38,9 +40,16 @@ pre-push:
 pre-commit:
   parallel: true
   jobs:
-    - run: bun run lint:fix {staged_files}
-      glob: "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,css,astro}"
-      stage_fixed: true
+    # Sequential, because both rewrite package.json.
+    - name: code
+      group:
+        jobs:
+          - run: bun run lint:fix {staged_files}
+            glob: "*.{js,jsx,ts,tsx,mjs,cjs,json,jsonc,css,astro}"
+            stage_fixed: true
+          - run: bunx sort-package-json {staged_files}
+            glob: "package.json"
+            stage_fixed: true
     # Sequential, and in this order. Biome decides the layout and markdownlint
     # then judges what Biome produced; the other way round has markdownlint
     # fixing something Biome is about to overwrite.

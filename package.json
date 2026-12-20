@@ -15,7 +15,7 @@
 	"scripts": {
 		"build": "astro build",
 		"format": "biome format --write",
-		"format:check": "biome format .",
+		"format:check": "biome format . && sort-package-json --check",
 		"lint": "biome check && astro check",
 		"lint:fix": "biome check --write --no-errors-on-unmatched",
 		"lint:md": "markdownlint-cli2",
@@ -59,6 +59,7 @@
 		"markdownlint-cli2": "0.24.2",
 		"oxlint": "1.98.0",
 		"playwright-core": "1.66.0",
+		"sort-package-json": "4.2.0",
 		"tailwindcss": "4.3.5",
 		"typescript": "5.9.3"
 	},
