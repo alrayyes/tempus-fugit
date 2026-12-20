@@ -12,6 +12,7 @@ while read -r _ sha _ _; do
   esac
 done
 [ -n "$tips" ] || exit 0
+tips=${tips# }
 
 exec "$(dirname "$0")/hook-tool.sh" gitleaks git --redact --verbose --no-banner \
   --log-opts="$tips --not --remotes"
