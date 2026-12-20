@@ -41,8 +41,8 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/), enf
   lints a staged `Dockerfile` from the index. It never builds the site or the image.
 - **`pre-push`** — the full read-only set, over the whole tree: `lint`, `format:check`, `lint:md`,
   `lint:prose`, the grammar check, `hadolint`, and the smoke tests against a fresh build.
-  `scripts/hook-tool.sh` runs `hadolint` and `shellcheck` from the images `.github/hadolint`
-  and `.github/shellcheck` pin, so a machine needs Docker and nothing else.
+  `scripts/hook-tool.sh` runs `hadolint` and `shellcheck` from the images `docker/hadolint`
+  and `docker/shellcheck` pin, so a machine needs Docker and nothing else.
 
 `bun install` wires these up automatically (`prepare` calls `lefthook install` outside
 CI).
@@ -184,7 +184,7 @@ extends `markdownlint/style/prettier`, which turns off the rules that would argu
 formatter. `line-length` is switched back on over the top.
 
 **The grammar check runs at push and in CI.** `scripts/lint-grammar.sh` runs the
-`ltex-cli-plus` image that `.github/ltex/Dockerfile` pins, which ships its own JDK, so the
+`ltex-cli-plus` image that `docker/ltex/Dockerfile` pins, which ships its own JDK, so the
 first run pulls it and later runs start in seconds. The `grammar` job in `ci.yml` runs the
 same script. Point your editor at `ltex-ls-plus` and you get the same engine over LSP,
 underlining as you type.
