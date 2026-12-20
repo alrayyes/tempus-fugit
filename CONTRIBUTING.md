@@ -36,7 +36,8 @@ Commits follow [Conventional Commits](https://www.conventionalcommits.org/), enf
 - **`commit-msg`** — lints the commit message.
 - **`pre-commit`** — judges only what the commit contains: every job is handed the
   staged files, so a half-finished file elsewhere can't fail or be rewritten by a commit.
-  It auto-fixes what it can (`lint:fix`, Biome, markdownlint), stages the result again, and
+  It auto-fixes what it can (`lint:fix`, Biome, markdownlint, `sort-package-json`), stages the result
+  again, and
   lints a staged `Dockerfile` from the index. It never builds the site or the image.
 - **`pre-push`** — the full read-only set, over the whole tree: `lint`, `format:check`, `lint:md`,
   `lint:prose`, the grammar check, `hadolint`, and the smoke tests against a fresh build.
