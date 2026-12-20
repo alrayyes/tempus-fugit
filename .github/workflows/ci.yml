@@ -35,7 +35,7 @@ jobs:
         with:
           fetch-depth: 0
       # The image docker/gitleaks pins, the same one the hooks run.
-      - run: ./scripts/hook-tool.sh gitleaks git --redact --no-banner
+      - run: ./scripts/hook-tool.sh gitleaks git --redact --verbose --no-banner
 
   # Biome comes from the lockfile, not a container, so this is the same binary the
   # pre-commit hook runs.
