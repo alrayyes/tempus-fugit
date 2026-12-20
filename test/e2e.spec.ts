@@ -22,8 +22,12 @@ test("the landing page runs its timer and meets WCAG 2.1 AA", async ({
 });
 
 test("the 404 page has no timer and meets WCAG 2.1 AA", async ({ page }) => {
-	await page.goto("/no-such-page");
+	const response = await page.goto("/no-such-page");
+	expect(response?.status()).toBe(404);
 	await expect(page).toHaveTitle("404: Not found | Tempus Fugit");
+	await expect(
+		page.getByRole("link", { name: "Back to the front page" }),
+	).toHaveAttribute("href", "/");
 	await expect(page.locator("#timer")).toHaveCount(0);
 
 	const { violations } = await new AxeBuilder({ page })
