@@ -39,6 +39,9 @@ sed -i \
 	-e '0,/<head>/s//<head>\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<style>table { max-width: 100%; } @media (max-width: 480px) { td, th, th * { font-size: 10px !important; } }<\/style>/' \
 	-e '0,/<body>/s//<body>\n<p><a href="..\/index.html">All reports<\/a><\/p>/' \
 	"$out/coverage/index.html"
+# sed says nothing when kcov's markup moves, so check both landed.
+grep -q '<meta name="viewport"' "$out/coverage/index.html"
+grep -q 'href="../index.html"' "$out/coverage/index.html"
 
 need "$in/junit-unit/junit.xml"
 cp "$in/junit-unit/junit.xml" "$out/tests/unit.xml"
