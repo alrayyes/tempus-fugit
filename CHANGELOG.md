@@ -27,6 +27,14 @@
 
 # Changelog
 
+## [1.6.7](https://github.com/alrayyes/tempus-fugit/compare/v1.6.6...v1.6.7) (2026-12-20)
+
+
+### Bug Fixes
+
+* link the 404 page back to the front page ([#262](https://github.com/alrayyes/tempus-fugit/issues/262)) ([b97cea6](https://github.com/alrayyes/tempus-fugit/commit/b97cea682b9260492f8e8f9bafee8592bd60e5a8))
+* **reports:** fix the coverage and lighthouse pages ([#263](https://github.com/alrayyes/tempus-fugit/issues/263)) ([063a362](https://github.com/alrayyes/tempus-fugit/commit/063a3620febc48c458cb2eca0df67561b3e4d67c))
+
 ## [1.6.6](https://github.com/alrayyes/tempus-fugit/compare/v1.6.5...v1.6.6) (2026-12-06)
 
 
