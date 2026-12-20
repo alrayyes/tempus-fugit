@@ -27,6 +27,13 @@
 
 # Changelog
 
+## [1.6.8](https://github.com/alrayyes/tempus-fugit/compare/v1.6.7...v1.6.8) (2026-12-20)
+
+
+### Bug Fixes
+
+* pass hadolint 2.16.1 ([#281](https://github.com/alrayyes/tempus-fugit/issues/281)) ([687f709](https://github.com/alrayyes/tempus-fugit/commit/687f7095d43f56e583359e04571b777a1d3b007c))
+
 ## [1.6.7](https://github.com/alrayyes/tempus-fugit/compare/v1.6.6...v1.6.7) (2026-12-20)
 
 
