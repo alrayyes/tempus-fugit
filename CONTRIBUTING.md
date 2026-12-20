@@ -175,7 +175,7 @@ it reports imports used only in the markup as unused. Those two rules are turned
 runs alongside it in `bun run lint`. If you are wondering why a lint error looks plainly
 wrong, that is why.
 
-**Biome is the only formatter.** It formats the code, the JSON, the Markdown and the YAML
+**Biome does the formatting.** It formats the code, the JSON, the Markdown and the YAML
 from one `biome.json`. `sort-package-json` also orders `package.json`. `bun run format`
 writes and `bun run format:check` reads.
 
