@@ -18,7 +18,7 @@ Caddy image that CI builds and a private deploy repo picks up.
 You need [bun](https://bun.sh) (see `packageManager` in `package.json`) and
 Docker. The git hooks run [Vale](https://vale.sh) from a
 [container image](https://github.com/alrayyes/vale) that carries its style
-packages, pinned in `.github/vale/Dockerfile`.
+packages, pinned in `docker/vale/Dockerfile`.
 
 ```shell
 bun install

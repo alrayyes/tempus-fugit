@@ -2,14 +2,14 @@
 # Grammar, spelling and the phonetic article over the Markdown this repository owns.
 # Mechanics have a right answer, so this fails rather than advises. The pre-push hook
 # and the grammar CI job both run it, from the ltex-cli-plus image that
-# .github/ltex/Dockerfile pins. A machine needs Docker and nothing else.
+# docker/ltex/Dockerfile pins. A machine needs Docker and nothing else.
 set -eu
 
 cd "$(dirname "$0")/.."
 
-image=$(grep -oE -m 1 'ghcr\.io/alrayyes/ltex-cli-plus:[^[:space:]]+@sha256:[0-9a-f]{64}' .github/ltex/Dockerfile) || true
+image=$(grep -oE -m 1 'ghcr\.io/alrayyes/ltex-cli-plus:[^[:space:]]+@sha256:[0-9a-f]{64}' docker/ltex/Dockerfile) || true
 if [ -z "$image" ]; then
-  echo "no ltex-cli-plus image in .github/ltex/Dockerfile" >&2
+  echo "no ltex-cli-plus image in docker/ltex/Dockerfile" >&2
   exit 1
 fi
 if ! command -v docker >/dev/null 2>&1; then

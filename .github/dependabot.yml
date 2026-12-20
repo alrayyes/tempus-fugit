@@ -71,9 +71,9 @@ updates:
   # scripts/lint-grammar.sh run. ci: because it changes the pipeline, not what ships.
   - package-ecosystem: "docker"
     directories:
-      - "/.github/hadolint"
-      - "/.github/shellcheck"
-      - "/.github/ltex"
+      - "/docker/hadolint"
+      - "/docker/shellcheck"
+      - "/docker/ltex"
     schedule:
       interval: "weekly"
       day: "monday"
@@ -93,7 +93,7 @@ updates:
   # The stub Dockerfile that pins Vale for scripts/vale.sh. ci: because it
   # changes the pipeline, not what ships.
   - package-ecosystem: "docker"
-    directory: "/.github/vale"
+    directory: "/docker/vale"
     schedule:
       interval: "weekly"
       day: "monday"
