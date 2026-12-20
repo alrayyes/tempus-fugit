@@ -4,7 +4,7 @@
 [![coverage][coverage-badge]][coverage]
 [![licence][licence-badge]](#licence)
 
-[![A hero banner over a pocket watch photograph, with a running millisecond counter](.github/screenshot.jpg)](https://tempus-fugit.ryankes.eu/)
+[![A hero banner over a pocket watch photograph, with a running millisecond counter](https://raw.githubusercontent.com/alrayyes/tempus-fugit/screenshots/screenshot.jpg)](https://tempus-fugit.ryankes.eu/)
 
 This is a landing page for a personal VPS — the page you get when you hit it
 without asking for any particular service. It is two pages: a hero with a
@@ -106,9 +106,9 @@ with already exists. `.release-please-manifest.json` is seeded to the version th
 was already at, so numbering continues rather than restarting. There's a test on both in
 `test/release.bats`.
 
-The site screenshot (the banner above) regenerates once a release actually lands, as its
-own small auto-merged pull request from the `screenshot` job — not on every push the way
-it used to.
+The site screenshot (the banner above) is retaken when a release lands, by the `screenshot`
+job. It lives on its own `screenshots` branch, a single commit overwritten each time, so no
+release adds an image to `master`'s history.
 
 ## Reports
 

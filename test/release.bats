@@ -116,50 +116,32 @@ REPO_ROOT="${BATS_TEST_DIRNAME}/.."
 	[ "$status" -ne 0 ]
 }
 
-@test "the screenshot is committed and only updates on an actual release" {
-	[ -f "$REPO_ROOT/.github/screenshot.jpg" ]
-	local job
-	job="$(awk '/^  screenshot:/ {found=1} found && /^  [a-z]+:/ && !/^  screenshot:/ {exit} found' \
-		"$REPO_ROOT/.github/workflows/ci.yml")"
+screenshot_job() {
+	awk '/^  screenshot:/ {found=1} found && /^  [a-z]+:/ && !/^  screenshot:/ {exit} found' \
+		"$REPO_ROOT/.github/workflows/ci.yml"
+}
 
-	[ -n "$job" ]
+@test "the screenshot only updates on an actual release" {
+	local job
+	job="$(screenshot_job)"
+
 	[[ "$job" == *"needs: [release]"* ]]
 	[[ "$job" == *"needs.release.outputs.release_created == 'true'"* ]]
 }
 
-@test "the screenshot job also authenticates as a real identity, not GITHUB_TOKEN" {
-	# Same wall as the release job (see #38): a pull request authored by
-	# GITHUB_TOKEN sits at action_required with zero checks run. Confirmed
-	# live on this job's own first real run (#46), one release cycle after
-	# the release job's own fix exposed it.
+@test "the screenshot goes to its own branch and never adds to master's history" {
 	local job
-	job="$(awk '/^  screenshot:/ {found=1} found && /^  [a-z]+:/ && !/^  screenshot:/ {exit} found' \
-		"$REPO_ROOT/.github/workflows/ci.yml")"
+	job="$(screenshot_job)"
 
-	[[ "$job" == *"token: \${{ secrets.RELEASE_TOKEN }}"* ]]
-	[[ "$job" == *"GH_TOKEN: \${{ secrets.RELEASE_TOKEN }}"* ]]
-}
-
-@test "the screenshot job's container actually has gh installed" {
-	# oven/bun's alpine image carries neither gh nor a git config identity by
-	# default - only exercised for real once a release actually lands, which
-	# is exactly why this shipped broken on the first real release (v1.3.0):
-	# the branch pushed fine, then `gh pr create` failed with "gh: not found".
-	local job
-	job="$(awk '/^  screenshot:/ {found=1} found && /^  [a-z]+:/ && !/^  screenshot:/ {exit} found' \
-		"$REPO_ROOT/.github/workflows/ci.yml")"
-
-	[[ "$job" == *"apk add"*"github-cli"* ]]
+	[ ! -e "$REPO_ROOT/.github/screenshot.jpg" ]
+	[[ "$job" == *"git switch --orphan screenshots"* ]]
+	[[ "$job" == *"git push --force origin screenshots"* ]]
+	[[ "$job" != *"gh pr "* ]]
+	grep -Fq 'raw.githubusercontent.com/alrayyes/tempus-fugit/screenshots/screenshot.jpg' "$REPO_ROOT/README.md"
 }
 
 @test "the screenshot step disables lefthook before it pushes" {
-	# bun install (no --ignore-scripts) runs lefthook's prepare script, so the
-	# hook is live in this checkout by the time the screenshot job pushes its
-	# branch. The pre-push hook shells out to `docker compose run --rm
-	# hadolint ...`; this image has no docker, so the hook dies on "docker:
-	# command not found" and takes the push down with it.
-	run grep -F 'LEFTHOOK: "0"' "$REPO_ROOT/.github/workflows/ci.yml"
-	[ "$status" -eq 0 ]
+	[[ "$(screenshot_job)" == *'LEFTHOOK: "0"'* ]]
 }
 
 @test "the release image gets a version tag without a second tag-triggered run" {
