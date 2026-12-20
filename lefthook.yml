@@ -12,7 +12,8 @@ pre-push:
   jobs:
     # Every commit no remote has yet: what this push is about to publish.
     - name: gitleaks
-      run: ./scripts/hook-tool.sh gitleaks git --redact --no-banner --log-opts="HEAD --not --remotes"
+      use_stdin: true
+      run: ./scripts/gitleaks-push.sh
     - run: bun run lint
     - run: bun run lint:tailwind
     - run: bun run format:check
@@ -29,7 +30,7 @@ pre-push:
       run: ./scripts/lint-grammar.sh
     - run: ./scripts/hook-tool.sh hadolint hadolint Dockerfile
     - name: hook-tool
-      run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh scripts/lint-grammar.sh
+      run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh scripts/lint-grammar.sh scripts/gitleaks-push.sh
     # Sequential: the smoke test builds the image from _site, so the site has to
     # exist first. This replaces the bare `docker build .` — the test builds the
     # same image and then checks it actually serves.
@@ -44,7 +45,7 @@ pre-commit:
   parallel: true
   jobs:
     - name: gitleaks
-      run: ./scripts/hook-tool.sh gitleaks git --staged --redact --no-banner
+      run: ./scripts/hook-tool.sh gitleaks git --staged --redact --verbose --no-banner
     # Sequential, because both rewrite package.json.
     - name: code
       group:

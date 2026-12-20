@@ -86,7 +86,7 @@ jobs:
       # wrapper as the hooks.
       - run: ./scripts/hook-tool.sh hadolint hadolint Dockerfile
       - name: The wrapper the hooks run their images through
-        run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh scripts/lint-grammar.sh
+        run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh scripts/lint-grammar.sh scripts/gitleaks-push.sh
 
   # Layout for Markdown and YAML, checked on their own so a layout fix is not buried in the lint job.
   # Check mode, never --write - a job that rewrites files leaves the pushed commit and the
