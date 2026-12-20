@@ -88,9 +88,8 @@ bun run test:e2e
 
 [Playwright](https://playwright.dev/) journey tests, one per page, with an
 [axe-core](https://github.com/dequelabs/axe-core) scan against WCAG 2.1 AA folded into
-each — not a separate a11y-only suite. `rules/a11y.md` (Ryan's global config, not in this
-repo) is why: a scan that only reports is a scan nobody acts on, and a violation fails the
-test outright, same as a wrong title or a missing timer would.
+each — not a separate a11y-only suite. A scan that only reports is a scan nobody acts on,
+so a violation fails the test outright, same as a wrong title or a missing timer would.
 
 `scripts/e2e.sh` starts and stops the preview server around the suite rather than letting
 Playwright's own `webServer` option do it — `astro preview` daemonizes itself as of
@@ -174,23 +173,14 @@ it reports imports used only in the markup as unused. Those two rules are turned
 runs alongside it in `bun run lint`. If you are wondering why a lint error looks plainly
 wrong, that is why.
 
-**There are two formatters, and they do not overlap.** Biome owns everything it can
-parse. Biome gets Markdown and YAML, which Biome cannot format, and nothing else —
-`bun run format` writes, `bun run format:check` reads. Do not hand it a file type Biome
-already has; two tools with an opinion about the same character is a hook that fails
-twice and fixes nothing.
-
-Biome runs on `proseWrap: "preserve"`, so it never reflows a paragraph or moves a line
-break you put in deliberately. Tables are the reason it is here: it pads every cell to the
-widest in the column and lines the pipes up, and nothing else in the stack does that. Do
-not hand-align a table afterwards, because it will just redo them.
+**Biome is the only formatter.** It formats the code, the JSON, the Markdown and the YAML
+from one `biome.json`. `bun run format` writes and `bun run format:check` reads.
 
 It runs _before_ markdownlint, in both the hook and CI. Biome decides the layout and
 markdownlint judges what Biome produced; the other order has markdownlint fixing
 something Biome is about to overwrite. That is also why `.markdownlint-cli2.yaml`
-extends `markdownlint/style/prettier`, which turns off the 23 rules that would argue with
-it. `line-length` is deliberately switched back on over the top — that style drops it
-because Biome reflows prose, which on `preserve` it never does.
+extends `markdownlint/style/prettier`, which turns off the rules that would argue with a
+formatter. `line-length` is switched back on over the top.
 
 **The grammar check runs at push and in CI.** `scripts/lint-grammar.sh` runs the
 `ltex-cli-plus` image that `.github/ltex/Dockerfile` pins, which ships its own JDK, so the
