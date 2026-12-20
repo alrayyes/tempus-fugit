@@ -29,8 +29,7 @@ to `master`.
 ### Requirement: Release automation authenticates as a real identity, not `GITHUB_TOKEN`
 
 Any step that opens a pull request this repo's own automation is meant to
-check and merge unattended — release-please-action, and the screenshot
-job's own PR — authenticates with `RELEASE_TOKEN`, a real fine-grained
+check and merge unattended — release-please-action — authenticates with `RELEASE_TOKEN`, a real fine-grained
 PAT, not the default `GITHUB_TOKEN`. This isn't about `master`'s ruleset
 bypass list; merging a pull request was never a direct push and never
 needed one. It's two separate GitHub protections found on this repo's
@@ -48,12 +47,6 @@ first real release cycle, neither anticipated up front:
 - **THEN** it authenticates with `RELEASE_TOKEN`
 - **AND** the resulting pull request's checks run normally, not held at
   `action_required`
-
-#### Scenario: The screenshot job opens its pull request
-
-- **WHEN** the `screenshot` job pushes a branch and opens a pull request
-- **THEN** both the `git push` and the `gh` calls authenticate with
-  `RELEASE_TOKEN`
 
 ### Requirement: The release pull request merges itself
 
@@ -101,15 +94,14 @@ switching format.
 
 ### Requirement: The screenshot updates when a release actually ships
 
-`.github/screenshot.jpg` regenerates once a release lands, not on every
-push to `master` — tied to what actually shipped rather than every commit.
+The screenshot regenerates once a release lands, not on every push to
+`master`. It lives on the `screenshots` branch, so it adds nothing to `master`'s history.
 
 #### Scenario: A release just landed
 
 - **WHEN** the `release` job's `release_created` output is `true`
 - **THEN** the `screenshot` job builds the site and retakes the screenshot
-- **AND** if the file changed, it opens a pull request with the update and
-  arms auto-merge on it from the same job
+- **AND** it overwrites the `screenshots` branch with a single commit holding it
 
 #### Scenario: No release landed
 

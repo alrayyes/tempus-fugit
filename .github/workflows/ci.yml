@@ -412,13 +412,8 @@ jobs:
         with:
           token: ${{ secrets.RELEASE_TOKEN }}
 
-  # Regenerates .github/screenshot.jpg once a release actually lands, rather than on every
-  # push to master - the old cadence was never a stated requirement, just an artifact of
-  # living inside the job that used to push the release commit directly. Opens its own
-  # small pull request instead of committing to master, same reasoning as the release job
-  # above: pushing a *new* branch needs no ruleset bypass, only a push to master does, and
-  # this is the only place that ever opens a PR shaped this way, so arming its auto-merge
-  # inline is simpler than a whole extra workflow file to match one title.
+  # Retakes the README's screenshot once a release lands, not on every push, and publishes
+  # it to the screenshots branch so master never carries it.
   screenshot:
     needs: [release]
     if: needs.release.outputs.release_created == 'true'
@@ -428,17 +423,9 @@ jobs:
       image: oven/bun:1.3.14-alpine@sha256:5acc90a93e91ff07bf72aa90a7c9f0fa189765aec90b47bdbf2152d2196383c0
     permissions:
       contents: write
-      pull-requests: write
     steps:
-      - run: apk add --no-cache ca-certificates git chromium curl github-cli
-      # RELEASE_TOKEN, not the default GITHUB_TOKEN: a pull request authored by
-      # GITHUB_TOKEN sits at action_required with zero checks run, same wall the
-      # release job hit (see the release job's own comment / #38). Confirmed live
-      # on this job's own first real PR (#46) once the release job's fix exposed
-      # this one behind it.
+      - run: apk add --no-cache ca-certificates git chromium curl
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          token: ${{ secrets.RELEASE_TOKEN }}
       - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: bun install --frozen-lockfile
       - run: bun run build
@@ -456,7 +443,7 @@ jobs:
           taken=0
           for attempt in 1 2 3; do
             if timeout 60 chromium --headless --disable-gpu --no-sandbox --hide-scrollbars \
-              --window-size=1280,800 --screenshot=.github/screenshot.jpg \
+              --window-size=1280,800 --screenshot=/tmp/screenshot.jpg \
               http://localhost:4321/; then
               taken=1
               break
@@ -465,31 +452,22 @@ jobs:
           done
           kill "$PREVIEW_PID"
           [ "$taken" = 1 ]
-      - name: Open and auto-merge a PR if the screenshot changed
+      # A branch of its own holding one commit, overwritten each time, so no release
+      # adds an image to master's history.
+      - name: Publish the screenshot
         env:
-          # Same real-identity requirement as checkout above.
-          GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
-          # A plain `git push` here fires the pre-push hook from inside this job, same
-          # trap the old release job hit - this image has no docker for the hadolint hook
-          # step to reach.
+          # The image has no docker for the pre-push hook to reach.
           LEFTHOOK: "0"
         run: |
           set -eu
-          if git diff --quiet -- .github/screenshot.jpg; then
-            echo "screenshot unchanged"
-            exit 0
-          fi
           git config user.name github-actions[bot]
           git config user.email 41898282+github-actions[bot]@users.noreply.github.com
-          branch="chore/screenshot-${{ github.sha }}"
-          git checkout -b "$branch"
-          git add .github/screenshot.jpg
-          git commit -m "chore: update site screenshot"
-          git push origin "$branch"
-          pr_url=$(gh pr create --base master --head "$branch" \
-            --title "chore: update site screenshot" \
-            --body "Retaken after ${{ needs.release.outputs.tag_name }}.")
-          gh pr merge --auto --squash "$pr_url"
+          git switch --orphan screenshots
+          cp /tmp/screenshot.jpg screenshot.jpg
+          git add screenshot.jpg
+          # [skip ci] stops Cloudflare building a branch that holds one image.
+          git commit -m "[skip ci] chore: update site screenshot"
+          git push --force origin screenshots
 
   # Publishes to GHCR rather than a self-hosted registry, so there's no token to provision
   # either - the automatic per-job token authenticates and pushes on its own once the job
