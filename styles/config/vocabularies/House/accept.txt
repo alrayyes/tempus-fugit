@@ -51,3 +51,4 @@ repo
 rulesets?
 semantic-release
 unoptimised
+Knip

@@ -10,6 +10,9 @@ commit-msg:
 pre-push:
   parallel: true
   jobs:
+    - name: knip
+      run: bun run knip
+
     # Every commit no remote has yet: what this push is about to publish.
     - name: gitleaks
       use_stdin: true
