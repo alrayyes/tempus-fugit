@@ -1,0 +1,8 @@
+{
+	"$schema": "./node_modules/knip/schema.json",
+	"project": ["**/*.{astro,js,jsx,mjs,cjs,ts,tsx,mts,cts,css}!"],
+	// openspec is a CLI run by hand. bats runs from node_modules in CI and shell
+	// scripts, which Knip doesn't read.
+	"ignoreDependencies": ["@fission-ai/openspec", "bats"],
+	"ignoreBinaries": ["bats"]
+}

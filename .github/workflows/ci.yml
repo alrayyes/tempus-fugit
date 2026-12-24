@@ -48,6 +48,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: bun install --frozen-lockfile
       - run: bunx biome ci --colors=off
+      - name: knip
+        run: bun run knip
+      # Report only: it lists code nothing but tests reach and never fails on a
+      # finding. A broken run still fails the job.
+      - name: knip --production (report only)
+        run: bun run knip:production
 
   # The other half of `bun run lint`, which is `biome check && astro check`. Its own job
   # rather than a second command in `biome`: a failing type check and a failing lint rule

@@ -1,0 +1,10 @@
+{
+	"version": 1,
+	"suppressions": {
+		"package.json": {
+			"binaries": {
+				"astro": {}
+			}
+		}
+	}
+}
