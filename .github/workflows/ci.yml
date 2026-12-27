@@ -173,7 +173,7 @@ jobs:
       # The gate is test:coverage above, which already ran release.bats - uploading the
       # report is reporting, not a check, so a Codecov outage does not take the pipeline
       # down with it. Same call as the lighthouse artifact upload below.
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         continue-on-error: true
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -187,7 +187,7 @@ jobs:
       - name: bats (junit)
         if: ${{ !cancelled() }}
         run: node_modules/bats/bin/bats --formatter junit test/release.bats > junit.xml
-      - uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+      - uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         if: ${{ !cancelled() }}
         continue-on-error: true
         with:
@@ -410,7 +410,7 @@ jobs:
       # verified 2026-09-11 (dotfiles#483) that none of them has ever had a
       # release-please PR opened at all yet, so the wall's never actually
       # been tested there. Full investigation: dotfiles#483.
-      - uses: googleapis/release-please-action@551209b7dd10cb61b2fbcdce28aa097d1e689759 # v5.0.3
+      - uses: googleapis/release-please-action@27f1e904f8f8f51ba798e71484ab92895a74d0dc # v5.0.4
         id: release
         with:
           token: ${{ secrets.RELEASE_TOKEN }}
