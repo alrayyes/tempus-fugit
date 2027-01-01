@@ -172,3 +172,15 @@ screenshot_job() {
 	run grep -F "github.actor" "$workflow"
 	[ "$status" -ne 0 ]
 }
+
+# A GITHUB_TOKEN merge starts no workflow on the default branch.
+@test "dependabot auto-merge merges with RELEASE_TOKEN" {
+	workflow="$REPO_ROOT/.github/workflows/dependabot-auto-merge.yml"
+	run grep -Fx "on: pull_request_target" "$workflow"
+	[ "$status" -eq 0 ]
+	run grep -F "secrets.GITHUB_TOKEN" "$workflow"
+	[ "$status" -ne 0 ]
+	# The job holds a real token, so it runs no action, a checkout included.
+	run grep -F "uses:" "$workflow"
+	[ "$status" -ne 0 ]
+}
