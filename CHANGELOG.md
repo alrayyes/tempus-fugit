@@ -27,6 +27,13 @@
 
 # Changelog
 
+## [1.6.9](https://github.com/alrayyes/tempus-fugit/compare/v1.6.8...v1.6.9) (2027-01-01)
+
+
+### Bug Fixes
+
+* **ci:** merge Dependabot pull requests with RELEASE_TOKEN ([#297](https://github.com/alrayyes/tempus-fugit/issues/297)) ([09bf30e](https://github.com/alrayyes/tempus-fugit/commit/09bf30eaac6eac677c9221939101d70c0ceeb1fa))
+
 ## [1.6.8](https://github.com/alrayyes/tempus-fugit/compare/v1.6.7...v1.6.8) (2026-12-20)
 
 
